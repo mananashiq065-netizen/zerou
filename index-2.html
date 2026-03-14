@@ -1,0 +1,2326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zero Miles Grill & Cafe — Handwara, J&K</title>
+  <meta name="description" content="Zero Miles Grill & Cafe — Delicious food in the heart of Handwara. Pizzas, Biryanis, Grills & more. Order directly on WhatsApp." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23C9A84C'/><text y='.9em' x='50%' text-anchor='middle' font-size='58' dy='0.1em'>🔥</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ========================
+       CSS VARIABLES & RESET
+    ======================== */
+    :root {
+      --black: #0a0a0a;
+      --charcoal: #141414;
+      --card-bg: #1a1a1a;
+      --border: #2a2a2a;
+      --gold: #C9A84C;
+      --gold-light: #E8C97A;
+      --gold-dark: #9E7B2B;
+      --text-primary: #F0EAD6;
+      --text-secondary: #9A9080;
+      --text-muted: #5A544C;
+      --white: #ffffff;
+      --success: #4CAF50;
+      --wa-green: #25D366;
+      --font-heading: 'Playfair Display', Georgia, serif;
+      --font-body: 'DM Sans', system-ui, sans-serif;
+      --radius: 12px;
+      --radius-lg: 20px;
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --shadow-gold: 0 0 30px rgba(201,168,76,0.15);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--black);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    body.loading { overflow: hidden; }
+
+    ::selection { background: var(--gold); color: var(--black); }
+
+    a { text-decoration: none; color: inherit; }
+
+    img { max-width: 100%; display: block; }
+
+    button { cursor: pointer; border: none; outline: none; font-family: var(--font-body); }
+
+    /* ========================
+       PAGE LOADER
+    ======================== */
+    #page-loader {
+      position: fixed;
+      inset: 0;
+      background: var(--black);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    #page-loader.hidden { opacity: 0; visibility: hidden; }
+
+    .loader-logo {
+      font-family: var(--font-heading);
+      font-size: 2.2rem;
+      color: var(--gold);
+      font-style: italic;
+      letter-spacing: 2px;
+      animation: loaderPulse 1.5s ease-in-out infinite;
+    }
+
+    .loader-bar {
+      width: 200px;
+      height: 2px;
+      background: var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .loader-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+      border-radius: 2px;
+      animation: loadBar 1.8s ease-in-out forwards;
+    }
+
+    @keyframes loaderPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    @keyframes loadBar {
+      0% { width: 0%; }
+      60% { width: 80%; }
+      100% { width: 100%; }
+    }
+
+    /* ========================
+       NAVBAR
+    ======================== */
+    #navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 18px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all var(--transition);
+      background: transparent;
+    }
+
+    #navbar.scrolled {
+      background: rgba(10,10,10,0.95);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 12px 5%;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 4px 30px rgba(0,0,0,0.4);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.5px;
+    }
+
+    .nav-logo-icon {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      letter-spacing: 0.5px;
+      transition: color var(--transition);
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--gold);
+      transition: width var(--transition);
+    }
+
+    .nav-links a:hover { color: var(--gold-light); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-wa-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      background: var(--wa-green);
+      color: var(--white);
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .nav-wa-btn:hover { background: #1ebe5d; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(37,211,102,0.3); }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 5px;
+      z-index: 1001;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+      transition: all var(--transition);
+    }
+
+    .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 280px;
+      height: 100vh;
+      background: var(--charcoal);
+      border-left: 1px solid var(--border);
+      padding: 80px 30px 30px;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 999;
+      transform: translateX(100%);
+      transition: transform var(--transition);
+      box-shadow: -10px 0 40px rgba(0,0,0,0.5);
+    }
+
+    .mobile-menu.open { transform: translateX(0); display: flex; }
+
+    .mobile-menu a {
+      padding: 14px 0;
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border);
+      transition: color var(--transition);
+      font-weight: 500;
+    }
+
+    .mobile-menu a:hover { color: var(--gold); }
+
+    .mobile-menu .nav-wa-btn { margin-top: 20px; justify-content: center; }
+
+    /* ========================
+       HERO SECTION
+    ======================== */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 30% 50%, rgba(201,168,76,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse at 70% 80%, rgba(201,168,76,0.05) 0%, transparent 50%),
+        linear-gradient(180deg, rgba(10,10,10,0.3) 0%, rgba(10,10,10,0.7) 60%, rgba(10,10,10,0.95) 100%);
+      z-index: 1;
+    }
+
+    .hero-texture {
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9A84C' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      z-index: 0;
+      opacity: 0.5;
+    }
+
+    /* Atmospheric food-like gradient background */
+    .hero-visual {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 70%, rgba(180, 60, 20, 0.25) 0%, transparent 45%),
+        radial-gradient(circle at 80% 30%, rgba(201,168,76,0.12) 0%, transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(40,20,10,0.8) 0%, rgba(10,10,10,1) 70%);
+      z-index: 0;
+    }
+
+    /* Decorative orbs */
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+    }
+
+    .hero-orb-1 {
+      width: 400px; height: 400px;
+      background: rgba(201,168,76,0.07);
+      top: -100px; right: -50px;
+      animation: float1 8s ease-in-out infinite;
+    }
+
+    .hero-orb-2 {
+      width: 300px; height: 300px;
+      background: rgba(180,60,20,0.1);
+      bottom: 0; left: -50px;
+      animation: float2 10s ease-in-out infinite;
+    }
+
+    @keyframes float1 {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-30px) scale(1.05); }
+    }
+
+    @keyframes float2 {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(20px) scale(0.95); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 20px;
+      max-width: 800px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 20px;
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 50px;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeInUp 0.8s ease 0.5s forwards;
+    }
+
+    .hero-title {
+      font-family: var(--font-heading);
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 800;
+      line-height: 1.05;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      opacity: 0;
+      animation: fadeInUp 0.8s ease 0.7s forwards;
+    }
+
+    .hero-title-accent {
+      font-style: italic;
+      color: var(--gold);
+      display: block;
+    }
+
+    .hero-tagline {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: var(--text-secondary);
+      margin: 16px 0 36px;
+      font-weight: 300;
+      letter-spacing: 0.5px;
+      opacity: 0;
+      animation: fadeInUp 0.8s ease 0.9s forwards;
+    }
+
+    .hero-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 36px;
+      opacity: 0;
+      animation: fadeInUp 0.8s ease 1.0s forwards;
+    }
+
+    .hero-divider-line { width: 60px; height: 1px; background: var(--gold-dark); }
+    .hero-divider-icon { color: var(--gold); font-size: 1rem; }
+
+    .hero-buttons {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeInUp 0.8s ease 1.1s forwards;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 32px;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+      color: var(--black);
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: all var(--transition);
+      box-shadow: 0 4px 20px rgba(201,168,76,0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,168,76,0.4); }
+    .btn-primary:hover::before { opacity: 1; }
+    .btn-primary span { position: relative; z-index: 1; }
+
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 32px;
+      background: var(--wa-green);
+      color: var(--white);
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: all var(--transition);
+      box-shadow: 0 4px 20px rgba(37,211,102,0.25);
+    }
+
+    .btn-whatsapp:hover { background: #1ebe5d; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(37,211,102,0.35); }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 32px;
+      border: 1.5px solid var(--gold);
+      color: var(--gold);
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: all var(--transition);
+      background: transparent;
+    }
+
+    .btn-outline:hover { background: rgba(201,168,76,0.1); transform: translateY(-2px); }
+
+    .hero-scroll-hint {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fadeIn 1s ease 2s forwards;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(180deg, var(--gold), transparent);
+      animation: scrollBounce 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollBounce {
+      0%, 100% { transform: scaleY(1); opacity: 1; }
+      50% { transform: scaleY(0.5); opacity: 0.5; }
+    }
+
+    /* ========================
+       SECTION COMMONS
+    ======================== */
+    section {
+      padding: 90px 5%;
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    .section-tag::before {
+      content: '';
+      display: inline-block;
+      width: 20px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+
+    .section-title em { font-style: italic; color: var(--gold); }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 560px;
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    /* ========================
+       ABOUT SECTION
+    ======================== */
+    #about {
+      background: var(--charcoal);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #about::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      right: -100px;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(201,168,76,0.04) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-card-stack {
+      position: relative;
+      height: 380px;
+    }
+
+    .about-card-bg {
+      position: absolute;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .about-main-visual {
+      width: 100%;
+      height: 100%;
+      inset: 0;
+      background: linear-gradient(135deg, #1c0a02 0%, #2d1404 40%, #1a0a03 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+    }
+
+    .about-emoji-display {
+      font-size: 5rem;
+      text-align: center;
+      filter: drop-shadow(0 0 30px rgba(201,168,76,0.3));
+    }
+
+    .about-card-bg:nth-child(1) {
+      inset: 0;
+      border: 1px solid rgba(201,168,76,0.15);
+    }
+
+    .about-card-bg:nth-child(2) {
+      top: 20px; left: -20px; right: 20px; bottom: -20px;
+      background: rgba(201,168,76,0.05);
+      border: 1px solid rgba(201,168,76,0.08);
+      z-index: -1;
+    }
+
+    .about-stats {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 24px;
+      display: flex;
+      gap: 24px;
+      box-shadow: var(--shadow-gold);
+    }
+
+    .about-stat { text-align: center; }
+    .about-stat-num {
+      font-family: var(--font-heading);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .about-stat-label { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+
+    .about-content { padding-left: 20px; }
+
+    .about-desc {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 36px;
+      font-weight: 300;
+    }
+
+    .about-desc strong { color: var(--text-primary); font-weight: 600; }
+
+    .about-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      background: rgba(201,168,76,0.08);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--gold-light);
+      transition: all var(--transition);
+    }
+
+    .badge:hover { background: rgba(201,168,76,0.15); transform: translateY(-2px); }
+    .badge-icon { font-size: 1rem; }
+
+    /* ========================
+       MENU SECTION
+    ======================== */
+    #menu { background: var(--black); }
+
+    .menu-header { text-align: center; margin-bottom: 50px; }
+    .menu-header .section-subtitle { margin: 0 auto; }
+
+    .menu-filter-tabs {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 36px;
+    }
+
+    .filter-tab {
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      background: transparent;
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      transition: all var(--transition);
+      letter-spacing: 0.5px;
+    }
+
+    .filter-tab:hover { border-color: var(--gold); color: var(--gold); }
+    .filter-tab.active {
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+      color: var(--black);
+      border-color: transparent;
+      font-weight: 600;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+      margin-top: 40px;
+    }
+
+    .menu-item-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .menu-item-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold), transparent);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    .menu-item-card:hover {
+      border-color: rgba(201,168,76,0.3);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.3), 0 0 0 1px rgba(201,168,76,0.1);
+    }
+
+    .menu-item-card:hover::before { opacity: 1; }
+
+    .menu-item-card.hidden { display: none; }
+
+    .menu-item-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .menu-item-emoji {
+      width: 50px; height: 50px;
+      background: rgba(201,168,76,0.08);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+      border: 1px solid rgba(201,168,76,0.15);
+    }
+
+    .menu-item-info { flex: 1; }
+
+    .menu-item-name {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+
+    .menu-item-category {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--gold-dark);
+      font-weight: 600;
+    }
+
+    .menu-item-price {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    .menu-item-price span { font-size: 0.85rem; color: var(--text-muted); font-weight: 400; }
+
+    .menu-item-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    .menu-item-order-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 16px;
+      background: rgba(37,211,102,0.1);
+      border: 1px solid rgba(37,211,102,0.25);
+      color: var(--wa-green);
+      border-radius: var(--radius);
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all var(--transition);
+      width: 100%;
+      margin-top: auto;
+    }
+
+    .menu-item-order-btn:hover { background: var(--wa-green); color: var(--white); border-color: var(--wa-green); }
+
+    .menu-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* ========================
+       REVIEWS SECTION
+    ======================== */
+    #reviews {
+      background: var(--charcoal);
+      position: relative;
+    }
+
+    #reviews::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-dark), transparent);
+    }
+
+    .reviews-header { text-align: center; margin-bottom: 50px; }
+    .reviews-header .section-subtitle { margin: 0 auto; }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .review-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      transition: all var(--transition);
+      position: relative;
+    }
+
+    .review-card:hover {
+      border-color: rgba(201,168,76,0.2);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .review-quote {
+      position: absolute;
+      top: 20px; right: 24px;
+      font-size: 3rem;
+      color: rgba(201,168,76,0.1);
+      font-family: var(--font-heading);
+      line-height: 1;
+    }
+
+    .review-stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 14px;
+    }
+
+    .star { color: var(--gold); font-size: 0.9rem; }
+
+    .review-text {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 20px;
+      font-weight: 300;
+      font-style: italic;
+    }
+
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .review-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--black);
+      font-family: var(--font-heading);
+      flex-shrink: 0;
+    }
+
+    .review-name { font-weight: 600; color: var(--text-primary); font-size: 0.9rem; }
+    .review-date { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+
+    /* ========================
+       WHY ORDER DIRECT
+    ======================== */
+    #why-direct {
+      background: var(--black);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #why-direct::before {
+      content: '';
+      position: absolute;
+      left: 50%; top: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(201,168,76,0.04) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .why-header { text-align: center; margin-bottom: 50px; }
+    .why-header .section-subtitle { margin: 0 auto; }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .why-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      text-align: center;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .why-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    .why-card:hover { border-color: rgba(201,168,76,0.25); transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,0,0,0.25), var(--shadow-gold); }
+    .why-card:hover::after { opacity: 1; }
+
+    .why-icon {
+      width: 64px; height: 64px;
+      background: linear-gradient(135deg, rgba(201,168,76,0.1), rgba(201,168,76,0.05));
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin: 0 auto 20px;
+    }
+
+    .why-title {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .why-desc { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.7; font-weight: 300; }
+
+    /* ========================
+       LOCATION SECTION
+    ======================== */
+    #location {
+      background: var(--charcoal);
+    }
+
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 50px;
+      align-items: start;
+    }
+
+    .location-info { padding-right: 20px; }
+
+    .location-details { margin-top: 36px; display: flex; flex-direction: column; gap: 20px; }
+
+    .location-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 20px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: all var(--transition);
+    }
+
+    .location-item:hover { border-color: rgba(201,168,76,0.2); }
+
+    .location-item-icon {
+      width: 44px; height: 44px;
+      background: rgba(201,168,76,0.1);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .location-item-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--gold); font-weight: 600; margin-bottom: 4px; }
+    .location-item-value { font-size: 0.92rem; color: var(--text-secondary); line-height: 1.5; }
+
+    .location-cta { margin-top: 28px; }
+
+    .map-container {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      height: 420px;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      filter: grayscale(0.3) invert(0.05);
+    }
+
+    /* ========================
+       FOOTER
+    ======================== */
+    #footer {
+      background: var(--black);
+      border-top: 1px solid var(--border);
+      padding: 60px 5% 30px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 50px;
+      margin-bottom: 50px;
+    }
+
+    .footer-brand .nav-logo { margin-bottom: 16px; }
+
+    .footer-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 24px;
+      font-weight: 300;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 10px;
+    }
+
+    .social-btn {
+      width: 38px; height: 38px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      color: var(--text-secondary);
+      transition: all var(--transition);
+      background: transparent;
+    }
+
+    .social-btn:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.08); }
+
+    .footer-col-title {
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+    .footer-links a {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      transition: color var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-links a:hover { color: var(--gold); }
+    .footer-links a::before { content: '→'; opacity: 0; font-size: 0.75rem; transition: opacity var(--transition); }
+    .footer-links a:hover::before { opacity: 1; }
+
+    .footer-contact-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .footer-contact-icon { font-size: 1rem; }
+
+    .footer-wa-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      background: rgba(37,211,102,0.1);
+      border: 1px solid rgba(37,211,102,0.25);
+      color: var(--wa-green);
+      border-radius: var(--radius);
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all var(--transition);
+      margin-top: 16px;
+      text-decoration: none;
+      display: inline-flex;
+    }
+
+    .footer-wa-btn:hover { background: var(--wa-green); color: var(--white); }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-copy { font-size: 0.8rem; color: var(--text-muted); }
+    .footer-copy a { color: var(--gold-dark); }
+
+    /* ========================
+       FLOATING WA BUTTON
+    ======================== */
+    #float-wa {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .float-wa-btn {
+      width: 58px; height: 58px;
+      background: var(--wa-green);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      color: var(--white);
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+      transition: all var(--transition);
+      text-decoration: none;
+      position: relative;
+      animation: waPulse 3s ease-in-out infinite;
+    }
+
+    .float-wa-btn:hover { transform: scale(1.1); box-shadow: 0 8px 30px rgba(37,211,102,0.5); }
+
+    @keyframes waPulse {
+      0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
+      50% { box-shadow: 0 4px 30px rgba(37,211,102,0.6), 0 0 0 8px rgba(37,211,102,0.1); }
+    }
+
+    .float-wa-label {
+      background: var(--charcoal);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 8px 14px;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateX(10px);
+      transition: all var(--transition);
+      pointer-events: none;
+    }
+
+    #float-wa:hover .float-wa-label { opacity: 1; transform: translateX(0); }
+
+    /* ========================
+       SCROLL ANIMATIONS
+    ======================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.revealed { opacity: 1; transform: translateY(0); }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* ========================
+       ADMIN PANEL
+    ======================== */
+    #admin-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    #admin-overlay.active { display: flex; }
+
+    .admin-modal {
+      background: #f8f6f0;
+      color: #1a1a1a;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 900px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    }
+
+    .admin-header {
+      background: #1a1a1a;
+      color: var(--gold);
+      padding: 24px 30px;
+      border-radius: 20px 20px 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .admin-header-title {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .admin-close-btn {
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,0.1);
+      border: none;
+      border-radius: 50%;
+      color: var(--text-secondary);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition);
+    }
+
+    .admin-close-btn:hover { background: rgba(255,255,255,0.2); color: var(--white); }
+
+    .admin-body { padding: 30px; }
+
+    .admin-section-title {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e8e0d0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .admin-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .admin-form .full-width { grid-column: 1 / -1; }
+
+    .admin-input-group { display: flex; flex-direction: column; gap: 6px; }
+
+    .admin-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #555;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .admin-input, .admin-select, .admin-textarea {
+      padding: 11px 14px;
+      border: 2px solid #e0d8cc;
+      border-radius: 10px;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: #1a1a1a;
+      background: #fff;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+
+    .admin-input:focus, .admin-select:focus, .admin-textarea:focus { border-color: var(--gold); }
+    .admin-textarea { resize: vertical; min-height: 80px; }
+
+    .admin-add-btn {
+      padding: 12px 28px;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+      color: var(--black);
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: none;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .admin-add-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 15px rgba(201,168,76,0.4); }
+
+    .admin-export-btn {
+      padding: 12px 28px;
+      background: #1a1a1a;
+      color: var(--gold);
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: none;
+      cursor: pointer;
+      transition: all var(--transition);
+      margin-left: 12px;
+    }
+
+    .admin-export-btn:hover { background: #333; }
+
+    .admin-items-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .admin-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      background: #fff;
+      border: 1px solid #e8e0d0;
+      border-radius: var(--radius);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .admin-item-info { flex: 1; }
+    .admin-item-name { font-weight: 600; color: #1a1a1a; font-size: 0.92rem; }
+    .admin-item-meta { font-size: 0.78rem; color: #888; margin-top: 2px; }
+
+    .admin-delete-btn {
+      padding: 7px 14px;
+      background: #fee2e2;
+      color: #dc2626;
+      border: 1px solid #fca5a5;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+      flex-shrink: 0;
+    }
+
+    .admin-delete-btn:hover { background: #dc2626; color: #fff; }
+
+    /* Password prompt */
+    .admin-password-screen {
+      padding: 50px 30px;
+      text-align: center;
+    }
+
+    .admin-password-title {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      color: #1a1a1a;
+      margin-bottom: 8px;
+    }
+
+    .admin-password-sub { color: #777; font-size: 0.9rem; margin-bottom: 30px; }
+
+    .admin-password-form { display: flex; gap: 12px; justify-content: center; max-width: 380px; margin: 0 auto; }
+
+    .admin-pw-input {
+      flex: 1;
+      padding: 12px 16px;
+      border: 2px solid #e0d8cc;
+      border-radius: 10px;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .admin-pw-input:focus { border-color: var(--gold); }
+
+    .admin-pw-submit {
+      padding: 12px 20px;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+      color: var(--black);
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .admin-pw-error { color: #dc2626; font-size: 0.85rem; margin-top: 12px; display: none; }
+    .admin-pw-error.show { display: block; }
+
+    /* ========================
+       RESPONSIVE
+    ======================== */
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .about-visual { display: none; }
+      .about-content { padding-left: 0; }
+      .location-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .map-container { height: 300px; }
+    }
+
+    @media (max-width: 768px) {
+      section { padding: 70px 5%; }
+      .nav-links, .nav-wa-btn { display: none; }
+      .hamburger { display: flex; }
+      .hero-title { font-size: clamp(2.4rem, 10vw, 4rem); }
+      .about-stats { display: none; }
+      .admin-form { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+      #float-wa { bottom: 20px; right: 20px; }
+      .float-wa-btn { width: 52px; height: 52px; font-size: 1.4rem; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-buttons { flex-direction: column; align-items: center; }
+      .btn-primary, .btn-whatsapp, .btn-outline { width: 100%; max-width: 300px; justify-content: center; }
+      .why-grid { grid-template-columns: 1fr; }
+      .reviews-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Grain overlay effect */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      opacity: 0.018;
+      pointer-events: none;
+      z-index: 9998;
+    }
+
+    /* Gold shimmer divider */
+    .gold-divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), var(--gold-dark));
+      border-radius: 3px;
+      margin: 14px 0 24px;
+    }
+
+    .gold-divider.center { margin-left: auto; margin-right: auto; }
+  </style>
+</head>
+<body class="loading">
+
+  <!-- Page Loader -->
+  <div id="page-loader">
+    <div class="loader-logo">🔥 Zero Miles</div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+  </div>
+
+  <!-- ========================
+       NAVBAR
+  ======================== -->
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo">
+      <div class="nav-logo-icon">🔥</div>
+      Zero Miles
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#location">Location</a></li>
+    </ul>
+    <!-- REPLACE THIS: Change +91XXXXXXXXXX to the actual WhatsApp number -->
+    <a href="https://wa.me/91XXXXXXXXXX?text=Hello!%20I%27d%20like%20to%20place%20an%20order%20from%20Zero%20Miles%20Grill%20%26%20Cafe%2C%20Handwara." class="nav-wa-btn" target="_blank" rel="noopener">
+      <span>📲</span> Order Now
+    </a>
+    <div class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#about" onclick="closeMobileMenu()">About</a>
+    <a href="#menu" onclick="closeMobileMenu()">Menu</a>
+    <a href="#reviews" onclick="closeMobileMenu()">Reviews</a>
+    <a href="#location" onclick="closeMobileMenu()">Location</a>
+    <!-- REPLACE THIS: Change +91XXXXXXXXXX to the actual WhatsApp number -->
+    <a href="https://wa.me/91XXXXXXXXXX?text=Hello!%20I%27d%20like%20to%20place%20an%20order%20from%20Zero%20Miles%20Grill%20%26%20Cafe%2C%20Handwara." class="nav-wa-btn" target="_blank" rel="noopener" onclick="closeMobileMenu()">📲 Order on WhatsApp</a>
+  </div>
+
+  <!-- ========================
+       HERO SECTION
+  ======================== -->
+  <section id="hero">
+    <div class="hero-visual"></div>
+    <div class="hero-texture"></div>
+    <div class="hero-bg"></div>
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span>✦</span> Handwara's Finest <span>✦</span>
+      </div>
+      <h1 class="hero-title">
+        Zero Miles
+        <span class="hero-title-accent">Grill & Cafe</span>
+      </h1>
+      <div class="hero-divider">
+        <div class="hero-divider-line"></div>
+        <span class="hero-divider-icon">🍽️</span>
+        <div class="hero-divider-line"></div>
+      </div>
+      <p class="hero-tagline">Delicious food in the heart of Handwara, J&K</p>
+      <div class="hero-buttons">
+        <a href="#menu" class="btn-primary">
+          <span>🍕</span>
+          <span>View Menu</span>
+        </a>
+        <!-- REPLACE THIS: Change +91XXXXXXXXXX to the actual WhatsApp number -->
+        <a href="https://wa.me/91XXXXXXXXXX?text=Hello!%20I%27d%20like%20to%20place%20an%20order%20from%20Zero%20Miles%20Grill%20%26%20Cafe%2C%20Handwara." class="btn-whatsapp" target="_blank" rel="noopener">
+          <span>💬</span>
+          Order on WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-scroll-hint">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ========================
+       ABOUT SECTION
+  ======================== -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-visual reveal">
+          <div class="about-card-stack">
+            <div class="about-card-bg">
+              <div class="about-main-visual">
+                <div class="about-emoji-display">🍕🍗<br/>🍛🔥</div>
+              </div>
+            </div>
+            <div class="about-card-bg"></div>
+          </div>
+          <div class="about-stats">
+            <div class="about-stat">
+              <div class="about-stat-num">50+</div>
+              <div class="about-stat-label">Dishes</div>
+            </div>
+            <div class="about-stat">
+              <div class="about-stat-num">5★</div>
+              <div class="about-stat-label">Rated</div>
+            </div>
+            <div class="about-stat">
+              <div class="about-stat-num">Fast</div>
+              <div class="about-stat-label">Delivery</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-content reveal">
+          <div class="section-tag">Our Story</div>
+          <h2 class="section-title">Crafted with <em>Passion,</em> Served with Love</h2>
+          <div class="gold-divider"></div>
+          <p class="about-desc">
+            Welcome to <strong>Zero Miles Grill & Cafe</strong> — where every dish tells a story. Nestled in the heart of Handwara, we bring you the finest flavours crafted from the freshest local ingredients.
+            <br/><br/>
+            From our <strong>wood-fired Pizzas</strong> and <strong>aromatic Biryanis</strong> to our signature <strong>Butter Chicken</strong> and sizzling <strong>Grills</strong>, each plate is a celebration of taste and tradition. We believe great food shouldn't cost a fortune — it should come straight to your door, made with care and love.
+          </p>
+          <div class="about-badges">
+            <div class="badge"><span class="badge-icon">🌿</span> Fresh Ingredients</div>
+            <div class="badge"><span class="badge-icon">🛵</span> Fast Delivery</div>
+            <div class="badge"><span class="badge-icon">❤️</span> Made with Love</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================
+       MENU SECTION
+  ======================== -->
+  <section id="menu">
+    <div class="container">
+      <div class="menu-header">
+        <div class="section-tag">Our Menu</div>
+        <h2 class="section-title">A Taste of <em>Everything</em></h2>
+        <div class="gold-divider center"></div>
+        <p class="section-subtitle">Handcrafted flavours, fresh ingredients, and every order placed directly on WhatsApp — no middlemen, no extra charges.</p>
+        <div class="menu-filter-tabs" id="filter-tabs">
+          <button class="filter-tab active" data-cat="all" onclick="filterMenu('all')">All Items</button>
+          <button class="filter-tab" data-cat="starters" onclick="filterMenu('starters')">🥗 Starters</button>
+          <button class="filter-tab" data-cat="pizza" onclick="filterMenu('pizza')">🍕 Pizza</button>
+          <button class="filter-tab" data-cat="biryani" onclick="filterMenu('biryani')">🍛 Biryani</button>
+          <button class="filter-tab" data-cat="chicken" onclick="filterMenu('chicken')">🍗 Chicken</button>
+          <button class="filter-tab" data-cat="beverages" onclick="filterMenu('beverages')">🥤 Beverages</button>
+        </div>
+      </div>
+
+      <div class="menu-grid" id="menu-grid">
+        <!-- Dynamically rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================
+       REVIEWS SECTION
+  ======================== -->
+  <section id="reviews">
+    <div class="container">
+      <div class="reviews-header reveal">
+        <div class="section-tag">Customer Love</div>
+        <h2 class="section-title">What Our Guests <em>Say</em></h2>
+        <div class="gold-divider center"></div>
+        <p class="section-subtitle">Real words from real foodies who've experienced the Zero Miles magic.</p>
+      </div>
+      <div class="reviews-grid" id="reviews-grid">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================
+       WHY ORDER DIRECT
+  ======================== -->
+  <section id="why-direct">
+    <div class="container">
+      <div class="why-header reveal">
+        <div class="section-tag">Order Smart</div>
+        <h2 class="section-title">Why Order <em>Directly?</em></h2>
+        <div class="gold-divider center"></div>
+        <p class="section-subtitle">Skip the apps, save the fees, and connect directly with us for a better experience every time.</p>
+      </div>
+      <div class="why-grid" id="why-grid">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================
+       LOCATION SECTION
+  ======================== -->
+  <section id="location">
+    <div class="container">
+      <div class="location-grid">
+        <div class="location-info reveal">
+          <div class="section-tag">Find Us</div>
+          <h2 class="section-title">Visit Us in <em>Handwara</em></h2>
+          <div class="gold-divider"></div>
+          <p class="section-subtitle">We're right in the heart of Handwara. Come dine in, or place a quick WhatsApp order for delivery.</p>
+
+          <div class="location-details">
+            <div class="location-item">
+              <div class="location-item-icon">📍</div>
+              <div>
+                <div class="location-item-label">Address</div>
+                <!-- REPLACE THIS: Update full address below -->
+                <div class="location-item-value">Zero Miles Grill & Cafe<br/>Main Market, Handwara<br/>Kupwara District, J&K — 193221</div>
+              </div>
+            </div>
+            <div class="location-item">
+              <div class="location-item-icon">📞</div>
+              <div>
+                <div class="location-item-label">Phone / WhatsApp</div>
+                <!-- REPLACE THIS: Change +91XXXXXXXXXX to the actual number -->
+                <div class="location-item-value">+91 XXXXXXXXXX</div>
+              </div>
+            </div>
+            <div class="location-item">
+              <div class="location-item-icon">🕐</div>
+              <div>
+                <div class="location-item-label">Hours</div>
+                <div class="location-item-value">Every day · 11:00 AM – 11:00 PM</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="location-cta">
+            <!-- REPLACE THIS: Change +91XXXXXXXXXX to the actual WhatsApp number -->
+            <a href="https://wa.me/91XXXXXXXXXX?text=Hello!%20I%27d%20like%20to%20place%20an%20order%20from%20Zero%20Miles%20Grill%20%26%20Cafe%2C%20Handwara." class="btn-whatsapp" target="_blank" rel="noopener">
+              💬 Chat on WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div class="map-container reveal">
+          <!-- Google Maps embed for Handwara, J&K -->
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13299.61!2d74.2788!3d34.3971!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38e1d9ebf5c19cfb%3A0x4d4a3f0c6c1e79d5!2sHandwara%2C%20Jammu%20and%20Kashmir!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Zero Miles Grill & Cafe Location - Handwara, J&K"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================
+       FOOTER
+  ======================== -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="nav-logo">
+            <div class="nav-logo-icon">🔥</div>
+            Zero Miles
+          </div>
+          <p class="footer-desc">Delicious food crafted with the freshest local ingredients, delivered straight to your door in Handwara and surrounding areas.</p>
+          <div class="footer-socials">
+            <!-- REPLACE THIS: Update Instagram URL to actual handle -->
+            <a href="https://instagram.com/zeromiles.handwara" target="_blank" class="social-btn" title="Instagram">📸</a>
+            <!-- REPLACE THIS: Change +91XXXXXXXXXX to actual number -->
+            <a href="https://wa.me/91XXXXXXXXXX" target="_blank" class="social-btn" title="WhatsApp">💬</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-col-title">Quick Links</div>
+          <ul class="footer-links">
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#menu">Our Menu</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="#why-direct">Why Order Direct</a></li>
+            <li><a href="#location">Location</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-col-title">Contact Us</div>
+          <!-- REPLACE THIS: Update all contact placeholders below -->
+          <div class="footer-contact-item">
+            <span class="footer-contact-icon">📍</span>
+            Main Market, Handwara, J&K
+          </div>
+          <div class="footer-contact-item">
+            <span class="footer-contact-icon">📞</span>
+            +91 XXXXXXXXXX <!-- REPLACE THIS -->
+          </div>
+          <div class="footer-contact-item">
+            <span class="footer-contact-icon">🕐</span>
+            11 AM – 11 PM Daily
+          </div>
+          <!-- REPLACE THIS: Change +91XXXXXXXXXX to actual number -->
+          <a href="https://wa.me/91XXXXXXXXXX?text=Hello!%20I%27d%20like%20to%20place%20an%20order%20from%20Zero%20Miles%20Grill%20%26%20Cafe%2C%20Handwara." class="footer-wa-btn" target="_blank" rel="noopener">
+            💬 Order on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-copy">© 2025 Zero Miles Grill & Cafe, Handwara. All rights reserved.</div>
+        <div class="footer-copy">Made with ❤️ in Handwara, J&K</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <div id="float-wa">
+    <div class="float-wa-label">Order on WhatsApp</div>
+    <!-- REPLACE THIS: Change +91XXXXXXXXXX to actual WhatsApp number -->
+    <a href="https://wa.me/91XXXXXXXXXX?text=Hello!%20I%27d%20like%20to%20place%20an%20order%20from%20Zero%20Miles%20Grill%20%26%20Cafe%2C%20Handwara." class="float-wa-btn" target="_blank" rel="noopener" title="Order on WhatsApp">
+      💬
+    </a>
+  </div>
+
+  <!-- Admin Panel Overlay -->
+  <div id="admin-overlay">
+    <div class="admin-modal" id="admin-modal">
+      <!-- Password screen shown first -->
+      <div id="admin-password-screen">
+        <div class="admin-password-screen">
+          <div style="font-size:2.5rem; margin-bottom:16px;">🔐</div>
+          <div class="admin-password-title">Admin Panel</div>
+          <p class="admin-password-sub">Enter password to access menu management</p>
+          <div class="admin-password-form">
+            <input type="password" class="admin-pw-input" id="admin-pw-input" placeholder="Password" onkeydown="if(event.key==='Enter')checkAdminPassword()" />
+            <button class="admin-pw-submit" onclick="checkAdminPassword()">Enter →</button>
+          </div>
+          <div class="admin-pw-error" id="admin-pw-error">❌ Incorrect password. Try again.</div>
+          <div style="margin-top:20px">
+            <button onclick="closeAdmin()" style="padding:10px 20px; background:#f0ede8; border:1px solid #ddd; border-radius:8px; cursor:pointer; font-family: var(--font-body)">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin panel (shown after password) -->
+      <div id="admin-panel" style="display:none;">
+        <div class="admin-header">
+          <div class="admin-header-title">🔥 Zero Miles — Menu Manager</div>
+          <button class="admin-close-btn" onclick="closeAdmin()">✕</button>
+        </div>
+        <div class="admin-body">
+          <!-- Add Item Form -->
+          <div class="admin-section-title">➕ Add New Menu Item</div>
+          <div class="admin-form">
+            <div class="admin-input-group">
+              <label class="admin-label">Dish Name *</label>
+              <input type="text" class="admin-input" id="admin-name" placeholder="e.g. Paneer Tikka" />
+            </div>
+            <div class="admin-input-group">
+              <label class="admin-label">Category *</label>
+              <select class="admin-select" id="admin-cat">
+                <option value="starters">🥗 Starters</option>
+                <option value="pizza">🍕 Pizza</option>
+                <option value="biryani">🍛 Biryani</option>
+                <option value="chicken">🍗 Chicken Dishes</option>
+                <option value="beverages">🥤 Beverages</option>
+              </select>
+            </div>
+            <div class="admin-input-group">
+              <label class="admin-label">Price (₹) *</label>
+              <input type="number" class="admin-input" id="admin-price" placeholder="e.g. 220" />
+            </div>
+            <div class="admin-input-group">
+              <label class="admin-label">Emoji Icon</label>
+              <input type="text" class="admin-input" id="admin-emoji" placeholder="e.g. 🥗" maxlength="4" />
+            </div>
+            <div class="admin-input-group full-width">
+              <label class="admin-label">Short Description *</label>
+              <textarea class="admin-textarea" id="admin-desc" placeholder="e.g. Marinated paneer cubes grilled to perfection with aromatic spices..."></textarea>
+            </div>
+            <div class="full-width" style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+              <button class="admin-add-btn" onclick="addMenuItem()">+ Add Item</button>
+              <button class="admin-export-btn" onclick="exportMenuJSON()">📦 Export Menu JSON</button>
+              <button onclick="closeAdmin()" style="padding:12px 20px; background:#f5f0e8; border:1px solid #ddd; border-radius:10px; font-family:var(--font-body); cursor:pointer;">✕ Close</button>
+            </div>
+          </div>
+
+          <!-- Current Items List -->
+          <div class="admin-section-title">📋 Current Menu Items (<span id="admin-item-count">0</span>)</div>
+          <div class="admin-items-list" id="admin-items-list">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================
+       JAVASCRIPT
+  ======================== -->
+  <script>
+    // ================================================
+    // CONFIGURATION — REPLACE PHONE NUMBER HERE
+    // ================================================
+    const WA_NUMBER = "91XXXXXXXXXX"; // REPLACE THIS with actual number e.g. "919876543210"
+
+    function waLink(msg) {
+      return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+    }
+
+    // ================================================
+    // MENU DATA — Edit items here or via Admin Panel
+    // ================================================
+    const DEFAULT_MENU = [
+      // STARTERS
+      { id: 1, name: "Paneer Tikka", cat: "starters", price: 220, emoji: "🥗", desc: "Tender paneer marinated in yoghurt and aromatic spices, charcoal grilled and served with mint chutney." },
+      { id: 2, name: "Seekh Kebab (4 pcs)", cat: "starters", price: 200, emoji: "🍢", desc: "Minced mutton or chicken kebabs with fresh herbs, cooked on skewers over live coals." },
+      { id: 3, name: "Crispy Chicken Wings", cat: "starters", price: 180, emoji: "🍗", desc: "Juicy wings tossed in signature spice mix, fried golden and served with dipping sauce." },
+      { id: 4, name: "French Fries (Masala)", cat: "starters", price: 120, emoji: "🍟", desc: "Golden crispy fries dusted with our secret masala blend and tangy chaat spice." },
+
+      // PIZZA
+      { id: 5, name: "Margherita Classic", cat: "pizza", price: 250, emoji: "🍕", desc: "Classic tomato base, fresh mozzarella, basil, and a drizzle of olive oil. Simple perfection." },
+      { id: 6, name: "Spicy Chicken BBQ", cat: "pizza", price: 320, emoji: "🍕", desc: "Smoked BBQ sauce, grilled chicken strips, jalapeños, caramelised onion, and melted cheddar." },
+      { id: 7, name: "Paneer Paradise", cat: "pizza", price: 290, emoji: "🍕", desc: "Rich tomato base, tikka-marinated paneer, bell peppers, and a creamy garlic drizzle." },
+      { id: 8, name: "Double Chicken Blast", cat: "pizza", price: 350, emoji: "🍕", desc: "Loaded with grilled chicken, minced keema, extra cheese, and our signature hot sauce." },
+
+      // BIRYANI
+      { id: 9, name: "Mutton Dum Biryani", cat: "biryani", price: 300, emoji: "🍛", desc: "Slow-cooked on dum with tender mutton, saffron, caramelised onions, and fragrant basmati rice." },
+      { id: 10, name: "Chicken Biryani", cat: "biryani", price: 240, emoji: "🍛", desc: "Aromatic basmati rice layered with spiced chicken, fried onions, and a pinch of saffron." },
+      { id: 11, name: "Veg Biryani", cat: "biryani", price: 200, emoji: "🍛", desc: "Seasonal vegetables cooked with whole spices and premium basmati. Light, fragrant, and satisfying." },
+      { id: 12, name: "Kashmiri Pulao", cat: "biryani", price: 220, emoji: "🍚", desc: "Fragrant rice with dry fruits, saffron, and a hint of Kashmiri spices. A local favourite." },
+
+      // CHICKEN DISHES
+      { id: 13, name: "Butter Chicken", cat: "chicken", price: 260, emoji: "🍗", desc: "Silky tomato-butter gravy with tender chicken tikka. The classic that never disappoints." },
+      { id: 14, name: "Kadai Chicken", cat: "chicken", price: 250, emoji: "🍳", desc: "Bold dry masala, fresh peppers, and succulent chicken pieces tossed in a hot kadai." },
+      { id: 15, name: "Chicken Korma", cat: "chicken", price: 260, emoji: "🍲", desc: "Rich, creamy gravy with cashews, cream, and mild aromatic spices. Pairs perfectly with naan." },
+      { id: 16, name: "Tandoori Chicken (Half)", cat: "chicken", price: 280, emoji: "🔥", desc: "Bone-in chicken marinated overnight in tandoori masala, yoghurt, and citrus. Roasted in clay oven." },
+      { id: 17, name: "Grilled Chicken Steak", cat: "chicken", price: 300, emoji: "🥩", desc: "Boneless chicken breast marinated in herbs and garlic, grilled and served with coleslaw." },
+
+      // BEVERAGES
+      { id: 18, name: "Kashmiri Kahwa", cat: "beverages", price: 80, emoji: "☕", desc: "Traditional green tea with saffron, cinnamon, cardamom, and almonds. A true Kashmiri soul-warmer." },
+      { id: 19, name: "Mango Lassi", cat: "beverages", price: 100, emoji: "🥭", desc: "Thick, chilled yoghurt blended with ripe Alphonso mango and a touch of cardamom." },
+      { id: 20, name: "Fresh Lime Soda", cat: "beverages", price: 70, emoji: "🍋", desc: "Chilled soda, fresh lime, black salt, and sugar. Refreshing and perfectly balanced." },
+      { id: 21, name: "Cold Coffee", cat: "beverages", price: 110, emoji: "🧋", desc: "Premium espresso blended with chilled milk and ice cream, topped with chocolate drizzle." },
+    ];
+
+    // ================================================
+    // REVIEWS DATA
+    // ================================================
+    const REVIEWS = [
+      {
+        name: "Amir Wani",
+        initial: "A",
+        date: "2 weeks ago",
+        stars: 5,
+        text: "The Mutton Dum Biryani here is absolutely unmatched in all of Handwara. Rich flavours, generous portions, and the mutton was fall-off-the-bone tender. Will order again!"
+      },
+      {
+        name: "Samina Mir",
+        initial: "S",
+        date: "1 month ago",
+        stars: 5,
+        text: "Ordered the Spicy Chicken BBQ pizza and the Butter Chicken — both were incredible. Fast delivery, hot food, and the WhatsApp ordering was so convenient. No app needed!"
+      },
+      {
+        name: "Rafiq Bhat",
+        initial: "R",
+        date: "3 weeks ago",
+        stars: 5,
+        text: "The Kahwa is just like my grandmother used to make — pure saffron aroma, perfect spice balance. Their Tandoori Chicken is also amazing. Great local restaurant, very happy to support them."
+      },
+      {
+        name: "Hina Farooq",
+        initial: "H",
+        date: "1 week ago",
+        stars: 5,
+        text: "Ordered a birthday dinner for the family — Biryani, Butter Chicken, Seekh Kebabs and Paneer Tikka. Everything was fresh, flavourful, and arrived on time. Zero Miles is a gem in Handwara!"
+      }
+    ];
+
+    // ================================================
+    // WHY ORDER DIRECT DATA
+    // ================================================
+    const WHY_CARDS = [
+      { icon: "💸", title: "Zero Commission Fees", desc: "No Swiggy, no Zomato, no hidden charges. Every rupee you pay goes directly to supporting a local Handwara business." },
+      { icon: "⚡", title: "Instant Confirmation", desc: "Get a personal reply from us on WhatsApp within minutes. Ask questions, customise your order — all in one chat." },
+      { icon: "📦", title: "Real-Time Updates", desc: "We keep you updated directly on WhatsApp — from kitchen to your doorstep. Always know where your food is." },
+      { icon: "🏡", title: "Support Local Business", desc: "Choosing Zero Miles means keeping profits in Handwara. Every order strengthens our local community and economy." },
+    ];
+
+    // ================================================
+    // ADMIN CONFIG — CHANGE PASSWORD HERE
+    // ================================================
+    const ADMIN_PASSWORD = "zeromiles2024"; // CHANGE THIS to a stronger password
+    const ADMIN_KEYWORD = "zmadmin";        // Type this anywhere on page to open admin
+
+    // ================================================
+    // STATE
+    // ================================================
+    let menuData = [];
+    let adminLoggedIn = false;
+    let activeFilter = "all";
+    let typedBuffer = "";
+
+    // ================================================
+    // LOAD / SAVE MENU
+    // ================================================
+    function loadMenu() {
+      try {
+        const stored = localStorage.getItem("zm_menu");
+        menuData = stored ? JSON.parse(stored) : JSON.parse(JSON.stringify(DEFAULT_MENU));
+      } catch {
+        menuData = JSON.parse(JSON.stringify(DEFAULT_MENU));
+      }
+    }
+
+    function saveMenu() {
+      localStorage.setItem("zm_menu", JSON.stringify(menuData));
+    }
+
+    // ================================================
+    // RENDER MENU
+    // ================================================
+    function renderMenu(filter) {
+      const grid = document.getElementById("menu-grid");
+      const filtered = filter === "all" ? menuData : menuData.filter(i => i.cat === filter);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '<div class="menu-empty">No items in this category yet.</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <div class="menu-item-card reveal">
+          <div class="menu-item-top">
+            <div class="menu-item-emoji">${item.emoji || "🍽️"}</div>
+            <div class="menu-item-info">
+              <div class="menu-item-name">${escapeHTML(item.name)}</div>
+              <div class="menu-item-category">${catLabel(item.cat)}</div>
+            </div>
+            <div class="menu-item-price">₹${item.price}</div>
+          </div>
+          <div class="menu-item-desc">${escapeHTML(item.desc)}</div>
+          <a href="${waLink(`Hello! I'd like to order ${item.name} from Zero Miles Grill & Cafe, Handwara. Please confirm availability.`)}"
+             class="menu-item-order-btn" target="_blank" rel="noopener">
+            💬 Order via WhatsApp
+          </a>
+        </div>
+      `).join("");
+
+      // Trigger reveal on newly rendered cards
+      setTimeout(() => {
+        document.querySelectorAll(".menu-item-card.reveal:not(.revealed)").forEach(el => {
+          revealObserver.observe(el);
+        });
+      }, 50);
+    }
+
+    function filterMenu(cat) {
+      activeFilter = cat;
+      document.querySelectorAll(".filter-tab").forEach(t => {
+        t.classList.toggle("active", t.dataset.cat === cat);
+      });
+      renderMenu(cat);
+    }
+
+    function catLabel(cat) {
+      const map = { starters: "Starters", pizza: "Pizza", biryani: "Biryani", chicken: "Chicken Dishes", beverages: "Beverages" };
+      return map[cat] || cat;
+    }
+
+    function escapeHTML(str) {
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    // ================================================
+    // RENDER REVIEWS
+    // ================================================
+    function renderReviews() {
+      const grid = document.getElementById("reviews-grid");
+      grid.innerHTML = REVIEWS.map(r => `
+        <div class="review-card reveal">
+          <div class="review-quote">"</div>
+          <div class="review-stars">${"★".repeat(r.stars)}${"☆".repeat(5 - r.stars)}</div>
+          <div class="review-text">"${escapeHTML(r.text)}"</div>
+          <div class="review-author">
+            <div class="review-avatar">${r.initial}</div>
+            <div>
+              <div class="review-name">${escapeHTML(r.name)}</div>
+              <div class="review-date">⭐ Google Review · ${r.date}</div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // ================================================
+    // RENDER WHY CARDS
+    // ================================================
+    function renderWhyCards() {
+      const grid = document.getElementById("why-grid");
+      grid.innerHTML = WHY_CARDS.map(c => `
+        <div class="why-card reveal">
+          <div class="why-icon">${c.icon}</div>
+          <div class="why-title">${escapeHTML(c.title)}</div>
+          <div class="why-desc">${escapeHTML(c.desc)}</div>
+        </div>
+      `).join("");
+    }
+
+    // ================================================
+    // ADMIN PANEL
+    // ================================================
+    function openAdmin() {
+      document.getElementById("admin-overlay").classList.add("active");
+      if (!adminLoggedIn) {
+        document.getElementById("admin-password-screen").style.display = "block";
+        document.getElementById("admin-panel").style.display = "none";
+        setTimeout(() => document.getElementById("admin-pw-input").focus(), 200);
+      } else {
+        showAdminPanel();
+      }
+    }
+
+    function closeAdmin() {
+      document.getElementById("admin-overlay").classList.remove("active");
+    }
+
+    function checkAdminPassword() {
+      const pw = document.getElementById("admin-pw-input").value;
+      if (pw === ADMIN_PASSWORD) {
+        adminLoggedIn = true;
+        document.getElementById("admin-pw-error").classList.remove("show");
+        showAdminPanel();
+      } else {
+        document.getElementById("admin-pw-error").classList.add("show");
+        document.getElementById("admin-pw-input").value = "";
+        document.getElementById("admin-pw-input").focus();
+      }
+    }
+
+    function showAdminPanel() {
+      document.getElementById("admin-password-screen").style.display = "none";
+      document.getElementById("admin-panel").style.display = "block";
+      renderAdminList();
+    }
+
+    function renderAdminList() {
+      document.getElementById("admin-item-count").textContent = menuData.length;
+      const list = document.getElementById("admin-items-list");
+      list.innerHTML = menuData.map((item, idx) => `
+        <div class="admin-item-row">
+          <div class="admin-item-info">
+            <div class="admin-item-name">${item.emoji || ""} ${escapeHTML(item.name)}</div>
+            <div class="admin-item-meta">${catLabel(item.cat)} · ₹${item.price} · ${escapeHTML(item.desc.slice(0, 60))}...</div>
+          </div>
+          <button class="admin-delete-btn" onclick="deleteMenuItem(${idx})">🗑️ Delete</button>
+        </div>
+      `).join("") || '<div style="padding:20px; color:#aaa; text-align:center;">No menu items yet.</div>';
+    }
+
+    function addMenuItem() {
+      const name = document.getElementById("admin-name").value.trim();
+      const cat = document.getElementById("admin-cat").value;
+      const price = parseInt(document.getElementById("admin-price").value);
+      const emoji = document.getElementById("admin-emoji").value.trim() || "🍽️";
+      const desc = document.getElementById("admin-desc").value.trim();
+
+      if (!name || !cat || !price || !desc) {
+        alert("Please fill in all required fields (Name, Category, Price, Description).");
+        return;
+      }
+
+      const newItem = {
+        id: Date.now(),
+        name, cat, price, emoji, desc
+      };
+
+      menuData.push(newItem);
+      saveMenu();
+      renderMenu(activeFilter);
+      renderAdminList();
+
+      // Clear form
+      ["admin-name", "admin-price", "admin-emoji", "admin-desc"].forEach(id => document.getElementById(id).value = "");
+      document.getElementById("admin-cat").selectedIndex = 0;
+
+      alert(`✅ "${name}" has been added to the menu!`);
+    }
+
+    function deleteMenuItem(idx) {
+      if (!confirm(`Delete "${menuData[idx].name}" from the menu?`)) return;
+      menuData.splice(idx, 1);
+      saveMenu();
+      renderMenu(activeFilter);
+      renderAdminList();
+    }
+
+    function exportMenuJSON() {
+      const json = JSON.stringify(menuData, null, 2);
+      const blob = new Blob([json], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "zero_miles_menu.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // ================================================
+    // KEYBOARD SHORTCUT FOR ADMIN (type "zmadmin")
+    // ================================================
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+      typedBuffer += e.key.toLowerCase();
+      if (typedBuffer.includes(ADMIN_KEYWORD)) {
+        typedBuffer = "";
+        openAdmin();
+      }
+      if (typedBuffer.length > 20) typedBuffer = typedBuffer.slice(-10);
+    });
+
+    // Hash-based admin trigger
+    if (window.location.hash === "#admin") openAdmin();
+
+    // ================================================
+    // NAVBAR SCROLL EFFECT
+    // ================================================
+    const navbar = document.getElementById("navbar");
+    window.addEventListener("scroll", () => {
+      navbar.classList.toggle("scrolled", window.scrollY > 60);
+    }, { passive: true });
+
+    // ================================================
+    // MOBILE MENU
+    // ================================================
+    function toggleMobileMenu() {
+      const menu = document.getElementById("mobile-menu");
+      const ham = document.getElementById("hamburger");
+      menu.classList.toggle("open");
+      ham.classList.toggle("open");
+    }
+
+    function closeMobileMenu() {
+      document.getElementById("mobile-menu").classList.remove("open");
+      document.getElementById("hamburger").classList.remove("open");
+    }
+
+    // Close mobile menu on outside click
+    document.addEventListener("click", (e) => {
+      const menu = document.getElementById("mobile-menu");
+      const ham = document.getElementById("hamburger");
+      if (menu.classList.contains("open") && !menu.contains(e.target) && !ham.contains(e.target)) {
+        closeMobileMenu();
+      }
+    });
+
+    // ================================================
+    // SCROLL REVEAL OBSERVER
+    // ================================================
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("revealed");
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+
+    function initReveal() {
+      document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+    }
+
+    // ================================================
+    // PAGE LOADER
+    // ================================================
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        const loader = document.getElementById("page-loader");
+        loader.classList.add("hidden");
+        document.body.classList.remove("loading");
+        initReveal();
+      }, 1900);
+    });
+
+    // ================================================
+    // INIT
+    // ================================================
+    (function init() {
+      loadMenu();
+      renderMenu("all");
+      renderReviews();
+      renderWhyCards();
+
+      // Update all WA links dynamically
+      document.querySelectorAll("a[href*='91XXXXXXXXXX']").forEach(a => {
+        a.href = a.href.replace(/91XXXXXXXXXX/g, WA_NUMBER);
+      });
+    })();
+  </script>
+</body>
+</html>
